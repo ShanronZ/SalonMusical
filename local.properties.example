@@ -1,0 +1,7 @@
+# Android Studio crée automatiquement le vrai fichier local.properties (avec sdk.dir).
+# Ajoute simplement cette ligne dedans avec ta clé YouTube Data API v3 :
+
+YOUTUBE_API_KEY=AIzaSy...colle_ta_cle_ici...
+
+# Sans clé : la recherche est désactivée, mais "Ajouter par lien" fonctionne quand même.
+# local.properties ne doit JAMAIS être commité (déjà dans .gitignore).
