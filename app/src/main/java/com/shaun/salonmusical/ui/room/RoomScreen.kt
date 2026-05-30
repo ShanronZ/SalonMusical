@@ -2,7 +2,6 @@ package com.shaun.salonmusical.ui.room
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -21,6 +20,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.MusicNote
@@ -109,7 +109,7 @@ fun RoomScreen(
                 )
             }
             IconButton(onClick = { copyToClipboard(context, code) }) {
-                Icon(Icons.Filled.MusicNote, contentDescription = "Copier le code")
+                Icon(Icons.Filled.ContentCopy, contentDescription = "Copier le code")
             }
             IconButton(onClick = { shareRoomCode(context, code) }) {
                 Icon(Icons.Filled.Share, contentDescription = "Partager")

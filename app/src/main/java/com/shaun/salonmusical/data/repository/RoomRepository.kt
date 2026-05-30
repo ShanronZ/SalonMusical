@@ -33,9 +33,10 @@ class RoomRepository {
 
     suspend fun createRoom(name: String, displayName: String): String {
         val uid = ensureSignedIn()
+        // Find a code that isn't already taken — stop as soon as a free one is found.
         var code = generateCode()
-        repeat(5) {
-            if (!roomDoc(code).get().await().exists()) return@repeat
+        var attempts = 0
+        while (attempts++ < 5 && roomDoc(code).get().await().exists()) {
             code = generateCode()
         }
         val room = Room(
