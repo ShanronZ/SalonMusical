@@ -34,8 +34,8 @@ class RoomRepository {
     suspend fun createRoom(name: String, displayName: String): String {
         val uid = ensureSignedIn()
         var code = generateCode()
-        repeat(5) {
-            if (!roomDoc(code).get().await().exists()) return@repeat
+        for (i in 1..5) {
+            if (!roomDoc(code).get().await().exists()) break
             code = generateCode()
         }
         val room = Room(

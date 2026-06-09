@@ -14,7 +14,7 @@ import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.PlayerConstan
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayer
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.listeners.AbstractYouTubePlayerListener
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.options.IFramePlayerOptions
-import com.pierfrancescosoffritti.androidyoutubeplayer.core.views.YouTubePlayerView
+import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.views.YouTubePlayerView
 
 /**
  * Embedded YouTube player driven by the room's shared state.
@@ -83,7 +83,7 @@ fun YouTubePlayer(
                 enableAutomaticInitialization = false
                 lifecycleOwner.lifecycle.addObserver(this)
                 playerView = this
-                val options = IFramePlayerOptions.Builder()
+                val options = IFramePlayerOptions.Builder(ctx)
                     .controls(1)
                     .rel(0)
                     .build()
@@ -98,7 +98,7 @@ fun YouTubePlayer(
                     ) {
                         if (state == PlayerConstants.PlayerState.ENDED) onEnded()
                     }
-                }, options)
+                }, true, options)
             }
         }
     )
