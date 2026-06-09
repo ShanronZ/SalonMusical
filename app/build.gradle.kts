@@ -91,4 +91,7 @@ dependencies {
 
     // Image loading for thumbnails
     implementation("io.coil-kt:coil-compose:2.7.0")
+
+    // Testing
+    testImplementation("junit:junit:4.13.2")
 }
